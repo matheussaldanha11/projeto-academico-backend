@@ -1,0 +1,72 @@
+## REGISTRA USUÁRIO NORMAL
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+
+{
+  "name": "Matheus",
+  "email": "matheus@email.com",
+  "password": "123456"
+}
+
+
+### ACESSA LOGIN
+
+
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+
+{
+ "email": "matheus@email.com",
+ "password": "123456"
+}
+
+
+
+### CONSULTA OS USERS
+GET http://localhost:3000/api/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5DRNoKlcTpoyavwHV8Qj17XCrOdneNTl3Gv55efGY
+
+### CRIAR PERFIL COM ID CORRETO
+POST http://localhost:3000/api/profiles
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsIC5jb20iLCJuYW1lIjoiTWF0hwIjoxNzY0MDMwNTk3fQ.GHqDRNoKlcTpoyavwHV8Qj17XCrOdneNTl3Gv55efGY
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "fullName": "Matheus da Silva",
+  "birthDate": "1990-01-15T00:00:00Z",
+  "avatarUrl": "https://cdn-icons-png.flaticon.com/512/4792/4792929.png"
+}
+
+### CRIAR PERFIL SEM ID EXISTENTE // FALHA
+POST http://localhost:3000/api/profiles
+Authorization: Bearer eyJhbGciOiJIUzI1NiBlbWFpbC5jb20iLCJuYW1lIjoiTE5NywiZXhwIjoxNzY0MDMwNTk3fQ.GHqDRNoKlcTpoyavwHV8Qj17XCrOdneNTl3Gv55efGY
+Content-Type: application/json
+
+{
+  "userId": 10,
+  "fullName": "Matheus Teste Erro",
+  "birthDate": "1990-01-15T00:00:00Z",
+  "avatarUrl": "https://exemplo.com/foto.jpg"
+}
+
+### PESQUISA SE EXISTIR // 200
+GET http://localhost:3000/api/profiles/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5ibWF0aGV1c0BlbWFTc2Mzk0NDE5NywiZXhwIjoxNzY0MDMwNTk3fQ.GHqDRNoKlcTpoyavwHV8Qj17XCrOdneNTl3Gv55efGY
+
+### PESQUISA SE NÃO EXISTIR // 404
+GET http://localhost:3000/api/profiles/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIIjoibWF0aGV1c0BlbWFpbC5jb20iLCJuYTc2Mzk0NDE5NywiZXhwIjoxNzY0MDMwNTk3fQ.GHqDRNoKlcTpoyavwHV8Qj17XCrOdneNTl3Gv55efGY
+
+### ATUALIZA PERFIL
+PUT http://localhost:3000/api/profiles/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIoibWF0aGV1c0BlbWFpbC5jb20iLCJuYE5NywiZXhwIjoxNzY0MDMwNTk3fQ.GHqDRNoKlcTpoyavwHV8Qj17XCrOdneNTl3Gv55efGY
+Content-Type: application/json
+
+{
+  "fullName": "Matheus Atualizado",
+  "birthDate": "2004-08-18T00:00:00Z",
+  "avatarUrl": "https://exemplo.com/novo-avatar.jpg"
+}
